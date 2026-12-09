@@ -92,13 +92,14 @@ namespace GrayLog
 
         private void OnBufferChanged(object sender, TextContentChangedEventArgs e)
         {
-            // An edit can open or close a multi-line statement, so the following lines may change too.
             var snapshot = e.After;
             foreach (var change in e.Changes)
             {
-                var startLine = snapshot.GetLineFromPosition(change.NewPosition);
-                var endNumber = Math.Min(snapshot.LineCount - 1,
-                    snapshot.GetLineNumberFromPosition(change.NewEnd) + LineMatcher.MaxStatementLines);
+                LineMatcher.GetAffectedLines(snapshot.LineCount,
+                    snapshot.GetLineNumberFromPosition(change.NewPosition),
+                    snapshot.GetLineNumberFromPosition(change.NewEnd),
+                    out var startNumber, out var endNumber);
+                var startLine = snapshot.GetLineFromLineNumber(startNumber);
                 var endLine = snapshot.GetLineFromLineNumber(endNumber);
                 ClassificationChanged?.Invoke(this,
                     new ClassificationChangedEventArgs(new SnapshotSpan(startLine.Start, endLine.EndIncludingLineBreak)));

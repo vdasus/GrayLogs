@@ -54,6 +54,31 @@ namespace GrayLog.Tests
 
         [Fact]
         [Trait("Category", "Unit")]
+        [Trait("Priority", "High")]
+        public void AffectedLines_IncludeLinesAbove_WhoseDimmingTheEditChanges()
+        {
+            const string before = """
+                _logger.LogInformation(
+                    "Order {Id} processed",
+                    order.Id);
+                """;
+            var after = before.Replace("order.Id);", "order.Id;");
+
+            // Removing the closing parenthesis on line 2 undims line 1.
+            Slots(before)[1].Should().Be(0);
+            Slots(after)[1].Should().Be(-1);
+
+            LineMatcher.GetAffectedLines(lineCount: 100, firstChanged: 40, lastChanged: 41, out var first, out var last);
+            first.Should().Be(40 - LineMatcher.MaxStatementLines);
+            last.Should().Be(41 + LineMatcher.MaxStatementLines);
+
+            LineMatcher.GetAffectedLines(lineCount: 3, firstChanged: 2, lastChanged: 2, out first, out last);
+            first.Should().Be(0);
+            last.Should().Be(2);
+        }
+
+        [Fact]
+        [Trait("Category", "Unit")]
         public void Parentheses_InLiteralsAndComments_AreIgnored()
         {
             const string code = """

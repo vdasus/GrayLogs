@@ -55,6 +55,17 @@ namespace GrayLog
         }
 
         /// <summary>
+        /// Returns the lines whose dimming may change after an edit of lines [firstChanged, lastChanged].
+        /// An edit can open or close a multi-line statement, which changes the lines after it, and the lines
+        /// between the edit and a statement start up to <see cref="MaxStatementLines"/> lines above it.
+        /// </summary>
+        public static void GetAffectedLines(int lineCount, int firstChanged, int lastChanged, out int first, out int last)
+        {
+            first = Math.Max(0, firstChanged - MaxStatementLines);
+            last = Math.Min(lineCount - 1, lastChanged + MaxStatementLines);
+        }
+
+        /// <summary>
         /// Raised once per rule when its pattern exceeds the match timeout; the rule is skipped afterwards
         /// until settings are changed (a change compiles new rules). May be raised on any thread.
         /// </summary>
