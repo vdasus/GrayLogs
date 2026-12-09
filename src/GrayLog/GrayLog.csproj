@@ -6,7 +6,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>GrayLog</AssemblyName>
     <!-- Semantic Versioning. Keep in sync with source.extension.vsixmanifest (the build fails on mismatch) and CHANGELOG.md. -->
-    <Version>2.1.0</Version>
+    <Version>2.1.1</Version>
     <VSSDKBuildToolsAutoSetup>true</VSSDKBuildToolsAutoSetup>
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
     <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>

@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] - 2026-12-09
+
+### Fixed
+- After an edit that opens or closes a multi-line logging call, lines above the edit are re-evaluated;
+  before, they could keep a stale dimming until scrolled or edited.
+
+### Changed
+- Build tools updated: Microsoft.VSSDK.BuildTools 18.12.1606, xunit.v3 4.0.4.
+- CI actions are pinned to commit SHAs.
+
 ## [2.1.0] - 2026-09-22
 
 ### Changed
@@ -42,5 +52,6 @@ Complete rewrite for Visual Studio 2026.
 Versions 1.0–1.2 (2017–2018) and 2019.1–2019.5 (2019–2020) are the previous implementation
 for Visual Studio 2017/2019. They are tagged `legacy/<version>`.
 
+[2.1.1]: https://github.com/vdasus/GrayLogs/releases/tag/v2.1.1
 [2.1.0]: https://github.com/vdasus/GrayLogs/releases/tag/v2.1.0
 [2.0.0]: https://github.com/vdasus/GrayLogs/releases/tag/v2.0.0
