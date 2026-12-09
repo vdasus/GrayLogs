@@ -17,6 +17,20 @@ Download `GrayLog-<version>.vsix` from [Releases](https://github.com/vdasus/Gray
 close Visual Studio and open the file (or run `VSIXInstaller.exe GrayLog-<version>.vsix`).
 Requires Visual Studio 2026 or later (amd64 or arm64).
 
+### Updating
+
+GrayLog is not published on the Visual Studio Marketplace, so Visual Studio does not update it automatically.
+
+1. Check the installed version in *Extensions > Manage Extensions > Installed*.
+2. Download the newer `GrayLog-<version>.vsix` from [Releases](https://github.com/vdasus/GrayLogs/releases)
+   and read its entry in [CHANGELOG.md](CHANGELOG.md).
+3. Close every Visual Studio window, then open the file. The installer replaces the installed version in place;
+   uninstalling first is not needed.
+4. Start Visual Studio. Rules and styles are kept, unless the changelog says that the settings format changed.
+
+If the installer reports that the extension is already installed, or Visual Studio still shows the old version,
+uninstall GrayLog in *Extensions > Manage Extensions*, restart Visual Studio, and install the new file.
+
 ## Usage
 
 - **Rules:** *Tools > Options > GrayLog > General*. A table of rules: each rule is a regular expression
